@@ -30,6 +30,37 @@
     if(validDate(o.date||''))return o.kind+'-'+o.date;
     throw new Error('예배일 또는 성경개관 회차를 확인해 주세요.');
   }
+  function identityOther(o){
+    if(!/^other-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(o.manuscriptId||'')||o.manuscriptId.length>120)throw new Error('기타 설교 ID가 올바르지 않습니다.');
+    if(o.date!==''&&!validDate(o.date||''))throw new Error('기타 설교 날짜가 올바르지 않습니다.');
+    return o.manuscriptId;
+  }
+  function validateOther(o){
+    if(!o||o.kind!=='other'||o.status!=='full'||o.id!==identityOther(o))throw new Error('기타 설교 형식이 아닙니다.');
+    if(!cleanText(o.title)||!cleanText(o.passage)||typeof o.content!=='string'||!Number.isFinite(Date.parse(o.sourceTimestamp))||!cleanText(o.sourceMessageId)||!cleanText(o.sourceThreadId))throw new Error('기타 설교 원본 정보가 없습니다.');
+    const issues=contentIssues(o.content+'\n'+o.title+'\n'+o.passage+'\n'+(o.service||''));
+    if(issues.length)throw new Error(issues.join(', '));
+    if(o.review?.completion!=='passed'||o.review?.privacy!=='passed'||!/^([a-f0-9]{64})$/.test(o.review.contentSha256||''))throw new Error('기타 설교 원문의 검토가 필요합니다.');
+    return o;
+  }
+  function parseOther(raw){
+    if(raw.otherItems===undefined)return [];
+    if(!Array.isArray(raw.otherItems))throw new Error('기타 설교 목록 형식이 올바르지 않습니다.');
+    const list=raw.otherItems.map(validateOther);
+    if(new Set(list.map(o=>o.id)).size!==list.length)throw new Error('기타 설교 ID가 중복됩니다.');
+    return list.sort((a,b)=>compare(a,b)||a.id.localeCompare(b.id));
+  }
+  function mergeOther(raw,incoming,now){
+    parse(raw);
+    const old=parseOther(raw),map=new Map(old.map(o=>[o.id,o]));
+    for(const record of incoming.map(validateOther)){
+      const current=map.get(record.id);
+      if(!current||Date.parse(record.sourceTimestamp)>Date.parse(current.sourceTimestamp))map.set(record.id,record);
+      else if(Date.parse(record.sourceTimestamp)===Date.parse(current.sourceTimestamp)&&record.content!==current.content)throw new Error('같은 완료 시각의 서로 다른 기타 설교가 있습니다.');
+    }
+    const otherItems=[...map.values()].sort((a,b)=>compare(a,b)||a.id.localeCompare(b.id));
+    return JSON.stringify(old)===JSON.stringify(otherItems)?raw:{...raw,updatedAt:now,otherItems};
+  }
   function validate(o,{legacy=false}={}){
     if(!o||!KINDS.includes(o.kind)||o.status!=='full')throw new Error('완료 원고 형식이 아닙니다.');
     if(typeof o.content!=='string'||!cleanText(o.title)||!cleanText(o.passage))throw new Error('원고 기본 정보가 없습니다.');
@@ -72,5 +103,5 @@
     const changed=JSON.stringify(items)!==JSON.stringify(raw.items);
     return changed?{...raw,updatedAt:now,items}:raw;
   }
-  return {KINDS,TARGETS,LIMIT,cleanText,validDate,identity,contentIssues,validate,parse,merge};
+  return {KINDS,TARGETS,LIMIT,cleanText,validDate,identity,contentIssues,validate,parse,merge,parseOther,validateOther,mergeOther};
 });

@@ -48,3 +48,28 @@ test('시각 충돌과 잘못된 날짜·스키마는 조용히 덮어쓰지 않
 test('검토 상태는 원문 해시에 결합된다',()=>{
   const r=record('sunday','2026-11-15');r.content+='\n원문이 바뀌었습니다.';assert.throws(()=>prepare(empty(),[r]),/검토한 원문/);
 });
+
+function other(slug,date,rev=1){
+  const proof=record('sunday',date||'2026-12-06',rev),id='other-'+slug;
+  return {...proof,id,manuscriptId:id,kind:'other',date,service:'헌신예배',sourceThreadId:'existing-sermon-source'};
+}
+test('기타 설교 같은 날 여러 편과 날짜 미정 원고 지원, 정기 원고 및 기타 이력 유지',()=>{
+  const base=prepare(empty(),[record('sunday','2026-12-06')]);
+  const entries=[other('morning','2026-12-06'),other('evening','2026-12-06'),other('later','2026-12-13'),other('undated','')];
+  const next=prepare(base,entries);
+  assert.deepEqual(next.items,base.items);
+  assert.deepEqual(Feed.parseOther(next).map(x=>x.id),['other-later','other-evening','other-morning','other-undated']);
+  assert.equal(prepare(next,entries),next);
+  const regularUpdated=prepare(next,[record('wednesday','2026-12-09')]);
+  assert.deepEqual(regularUpdated.otherItems,next.otherItems);
+  const changed=prepare(next,[other('evening','2026-12-06',2)]);
+  assert.equal(Feed.parseOther(changed).length,4);
+  assert.equal(Feed.parseOther(changed).find(x=>x.id==='other-evening').sourceTimestamp,'2026-11-12T00:00:00Z');
+});
+test('기타 설교의 무검토·변조·개인정보 표식은 보류하고 정기 목록은 그대로 읽는다',()=>{
+  const base=empty(),entry=other('public','2026-12-06');
+  assert.throws(()=>prepare(base,[{...entry,review:undefined}]));
+  assert.throws(()=>prepare(base,[{...entry,content:entry.content+' changed'}]));
+  assert.throws(()=>prepare(base,[{...entry,service:'test@example.com'}]));
+  assert.deepEqual(Feed.parse({...base,otherItems:[{id:'malformed'}]}).groups,Feed.parse(base).groups);
+});
