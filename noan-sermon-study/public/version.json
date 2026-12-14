@@ -1,5 +1,5 @@
 {
-  "version": "3.3.1-complete-request",
+  "version": "3.4.0-research-sources",
   "published": "2026-12-15",
-  "notes": "요청 미리보기와 실제 전송문 일치, 자료 미접근 시에도 완성 설교 작성"
+  "notes": "개인 주석·핸드북·예장 통합 공식 교리 및 학술자료 연구 기준"
 }
