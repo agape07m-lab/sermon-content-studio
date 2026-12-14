@@ -23,3 +23,5 @@ body{background:var(--bg);color:var(--ink);font-size:15px;letter-spacing:-.12px}
 .btn.btn-primary:hover,.solid-button:hover,.lab-primary:hover,.round-action:hover{background:#385744;color:#fff}
 .btn.btn-danger:hover{background:#f7ece8;color:#99433d}
 @media(max-width:650px){.home-hero p{max-width:190px}.hero-art{right:-2%;width:42%}.lab-grid{grid-template-columns:minmax(0,1fr)}.top-actions .btn{flex:0 1 auto}.top-actions .btn-primary{margin-left:auto}.top-actions .btn:nth-child(-n+2){display:inline-flex}.brand{min-width:0}}
+
+.sync-state{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--soft);padding:12px;border-radius:10px;font-size:12px;color:var(--dark)}.sync-dot{height:8px;width:8px;flex:none;border-radius:50%;background:var(--brown)}.sync-code-row{display:flex;gap:8px;align-items:center}.sync-code-row input{flex:1;min-width:0}.sync-conflict{border:1px solid #d8bf94;background:#fffbf1;padding:15px;border-radius:10px;margin:14px 0}.sync-conflict[hidden]{display:none!important}.sync-conflict h4{margin:0 0 5px}.sync-conflict p{font-size:12px;color:#64563f}.sync-state~.lab-muted{margin-top:14px}
