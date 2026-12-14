@@ -1,7 +1,7 @@
 'use strict';
 /** Additional offline-first PWA interface. The existing sermon schema and editors are preserved. */
 (() => {
-  const APP_VERSION = '3.1.0-quiet-study';
+  const APP_VERSION = '3.2.0-connected-study';
   const INBOX_KEY = 'noan_sermon_private_inbox_v2';
   const REMOTE_CACHE_KEY = 'noan_sermon_remote_read_cache_v1';
   // This is a public read-only feed. Do not publish confidential pastoral notes here.
@@ -183,7 +183,7 @@
     el('#extraFile').value='';
   }
   function exportAll(){
-    const payload={format:'noan-sermon-studio',version:3,exportedAt:new Date().toISOString(),projects:state.projects,inbox,remoteFeed:{schema:1,updatedAt:feedUpdatedAt,items:Object.entries(remote).filter(([kind])=>kind!=='other').flatMap(([,list])=>list),otherItems:getRemoteResults('other')}};
+    const payload={format:'noan-sermon-studio',version:3,weeks:JSON.parse(localStorage.getItem('go_pastor_sermon_lab_weeks_v1')||'{}'),exportedAt:new Date().toISOString(),projects:state.projects,inbox,remoteFeed:{schema:1,updatedAt:feedUpdatedAt,items:Object.entries(remote).filter(([kind])=>kind!=='other').flatMap(([,list])=>list),otherItems:getRemoteResults('other')}};
     download('노안설교연구실_독립앱_전체백업_'+localToday()+'.json',JSON.stringify(payload,null,2),'application/json;charset=utf-8');
     toast('설교 카드와 예약 원고함을 함께 백업했습니다.');
   }
@@ -196,15 +196,15 @@
       if(data.projects.length>4000)throw new Error('설교 카드가 너무 많습니다.');
       const cards=data.projects.filter(x=>x&&typeof x==='object'&&typeof x.id==='string').map(normalizeProject);
       const extra=(data.inbox&&typeof data.inbox==='object'&&!Array.isArray(data.inbox))?data.inbox:{};
-      if(!cards.length&&!Object.keys(extra).length)throw new Error('가져올 자료가 없습니다.');
+      if(!cards.length&&!Object.keys(extra).length&&!Object.keys(data.weeks||{}).length)throw new Error('가져올 자료가 없습니다.');
       if(!window.confirm(`백업의 설교 ${cards.length}편을 현재 기록과 합칠까요? 동일 ID는 가져온 내용으로 바뀝니다. 현재 자료를 먼저 백업하는 것이 안전합니다.`))return;
       const map=new Map(state.projects.map(x=>[x.id,x]));cards.forEach(x=>map.set(x.id,x));
       state.projects=[...map.values()];state.activeId=cards[0]?.id||state.activeId;
       for(const [id,obj] of Object.entries(extra)){
         if(tasks.some(t=>t.id===id)&&obj&&typeof obj.content==='string'&&obj.content.length<=600000)inbox[id]={content:obj.content,title:String(obj.title||''),passage:String(obj.passage||''),savedAt:String(obj.savedAt||new Date().toISOString())};
       }
-      saveInbox();persist();render();renderHome();renderInbox();
-      toast(`설교 ${cards.length}편을 가져왔습니다.`);go('archive');
+      if(data.weeks&&typeof data.weeks==='object'&&!Array.isArray(data.weeks)){const current=JSON.parse(localStorage.getItem('go_pastor_sermon_lab_weeks_v1')||'{}');const valid={};for(const [k,v] of Object.entries(data.weeks)){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v&&typeof v==='object')valid[k]={passage:String(v.passage||'').slice(0,500),direction:String(v.direction||'').slice(0,1000),note:String(v.note||'').slice(0,20000),checks:Array.from({length:7},(_,i)=>v.checks?.[i]===true)};}localStorage.setItem('go_pastor_sermon_lab_weeks_v1',JSON.stringify({...current,...valid}));}saveInbox();persist();render();renderHome();renderInbox();
+      toast(`설교 ${cards.length}편을 가져왔습니다.`);if(data.weeks)location.reload();else go('archive');
     }catch(e){toast('가져오기 실패: '+(e.message||'파일 오류'));}
     el('#importInput').value='';
   }
