@@ -1,7 +1,7 @@
 'use strict';
 /** Additional offline-first PWA interface. The existing sermon schema and editors are preserved. */
 (() => {
-  const APP_VERSION = '3.0.0-go-sermon-lab';
+  const APP_VERSION = '3.1.0-quiet-study';
   const INBOX_KEY = 'noan_sermon_private_inbox_v2';
   const REMOTE_CACHE_KEY = 'noan_sermon_remote_read_cache_v1';
   // This is a public read-only feed. Do not publish confidential pastoral notes here.
@@ -130,6 +130,7 @@
     currentScreen=screen;
     el('#pageHome').hidden=screen!=='home';
     el('#pageInbox').hidden=screen!=='inbox';
+    el('#labDesk').hidden=screen!=='lab';
     el('#appLayout').hidden=!(screen==='editor'||screen==='archive');
     for(const b of all('[data-screen]'))b.setAttribute('aria-current',b.dataset.screen===screen?'page':'false');
     if(screen==='home')renderHome();
