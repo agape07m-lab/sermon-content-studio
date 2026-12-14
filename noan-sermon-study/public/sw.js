@@ -1,5 +1,5 @@
-const CACHE = 'noan-sermon-v3.2-connected-study-20261215';
-const CORE = ['/', '/index.html', '/app.js', '/lab.js', '/sync.js', '/lab.css', '/feed.js', '/app.css', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
+const CACHE = 'noan-sermon-v3.3-simple-request-20261215';
+const CORE = ['/', '/index.html', '/app.js', '/lab.js', '/sync.js', '/request.js', '/lab.css', '/feed.js', '/app.css', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));
   self.skipWaiting();
