@@ -6,7 +6,7 @@
  const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')??d}catch{return d}};
  const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
  function flush(){if(typeof saveTimer!=='undefined'&&saveTimer){clearTimeout(saveTimer);saveTimer=null;persist();}}
- function snapshot(){flush();const s=get(KEYS.projects,{});return {format:1,projects:Array.isArray(s.projects)?s.projects:[],inbox:get(KEYS.inbox,{}),weeks:get(KEYS.weeks,{})};}
+ function snapshot(){flush();const s=get(KEYS.projects,{});return {format:1,projects:Array.isArray(s.projects)?s.projects:[],inbox:get(KEYS.inbox,{}),weeks:Object.fromEntries(Object.entries(get(KEYS.weeks,{})).filter(([,w])=>w?.passage||w?.direction||w?.note||w?.checks?.some(Boolean)))};}
  const canon=x=>Array.isArray(x)?x.map(canon):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canon(x[k])])):x;
  const stringify=x=>JSON.stringify(canon(x));
  const hex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
@@ -23,7 +23,7 @@
  function empty(s){return !s.projects.length&&!Object.keys(s.inbox).length&&!Object.values(s.weeks).some(w=>w?.passage||w?.direction||w?.note||w?.checks?.some(Boolean));}
  function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  function backup(s){download({format:'noan-sermon-studio',version:3,projects:s.projects,inbox:s.inbox,weeks:s.weeks},'고목사_동기화_백업_'+new Date().toISOString().slice(0,10)+'.json');}
- function showConflict(local,remote,rev){conflict={local,remote,rev};$('syncConflict').hidden=false;status('두 기기의 변경사항이 다릅니다. 백업 후 유지할 자료를 선택하세요.');}
+ function showConflict(local,remote,rev){conflict={local,remote,rev};$('syncPanel').open=true;$('syncConflict').hidden=false;status('두 기기의 변경사항이 다릅니다. 백업 후 유지할 자료를 선택하세요.');}
  async function apply(remote,c,rev,expected){if(stringify(snapshot())!==expected)return false;const old=localStorage.getItem(KEYS.projects),oldInbox=localStorage.getItem(KEYS.inbox),oldWeeks=localStorage.getItem(KEYS.weeks);
    try{set(KEYS.projects,{projects:remote.projects,activeId:remote.projects[0]?.id||null});set(KEYS.inbox,remote.inbox);set(KEYS.weeks,remote.weeks);set(META,{codeHash:await auth(c),revision:rev,hash:await hash(stringify(remote))});location.reload();return true;}catch(e){for(const [k,v] of [[KEYS.projects,old],[KEYS.inbox,oldInbox],[KEYS.weeks,oldWeeks]]){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}throw e;}}
  async function sync(force=false){if(busy||conflict||!code||!navigator.onLine||(!force&&document.hidden))return;busy=true;const c=code;try{
@@ -46,7 +46,7 @@
    showConflict(snapshot(),remote,r.revision);
  }catch(e){lastError=e.message;status('연결 확인 필요 · '+lastError+' · 기기 자료는 그대로 보관됩니다.');}finally{busy=false;}}
  function schedule(){clearTimeout(timer);timer=setTimeout(()=>sync(),2500);}
- async function connect(c){try{if(!validCode(c))throw Error('연결 코드를 정확히 입력해 주세요.');if(code&&code!==c&&!confirm('다른 연구실에 연결할까요? 현재 기기의 자료는 유지됩니다.'))return;code=c;set(LINK,c);$('syncCode').value=c;$('syncCode').type='password';conflict=null;$('syncConflict').hidden=true;await sync(true);}catch(e){status(e.message);}}
+ async function connect(c){try{if(!validCode(c))throw Error('연결 코드를 정확히 입력해 주세요.');if(busy){status('동기화 작업 중입니다. 다시 시도하세요.');return;}if(code&&code!==c&&!confirm('다른 연구실에 연결할까요? 현재 기기의 자료는 유지됩니다.'))return;code=c;set(LINK,c);$('syncCode').value=c;$('syncCode').type='password';conflict=null;$('syncConflict').hidden=true;await sync(true);}catch(e){status(e.message);}}
  async function resolve(which){if(busy||!conflict)return;const c=code;const cur=snapshot(),expected=stringify(cur);if(!confirm((which==='local'?'이 기기 자료를':'서버 자료를')+' 기준으로 맞출까요? 변경 전 두 자료를 각각 백업하는 것이 안전합니다.'))return;busy=true;try{
  const r=await request('GET',c);if(r.revision!==conflict.rev){conflict=null;$('syncConflict').hidden=true;status('서버가 변경되었습니다. 다시 확인합니다.');schedule();return;}
  if(which==='remote'){if(!await apply(conflict.remote,c,r.revision,expected))throw Error('이 기기에서 편집 중입니다. 저장 후 다시 시도하세요.');}
