@@ -1,5 +1,5 @@
 {
-  "version": "3.1.0-quiet-study",
+  "version": "3.2.0-connected-study",
   "published": "2026-12-15",
-  "notes": "아이보리·세이지 기반 미니멀 디자인, 연구실 별도 메뉴, 모바일 5탭"
+  "notes": "암호화 기기 연결 및 동기화, PWA 설치 유지"
 }
