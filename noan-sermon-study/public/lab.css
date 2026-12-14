@@ -18,3 +18,8 @@ body{background:var(--bg);color:var(--ink);font-size:15px;letter-spacing:-.12px}
 @media(max-width:360px){.home-hero h2{font-size:29px}.hero-art{opacity:.45}.top-actions .btn{padding:6px}.lab-role{padding:10px 8px}.brand h1{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{#labDesk{display:none!important}}
+
+/* The final layer follows the legacy inline editor stylesheet. */
+.btn.btn-primary:hover,.solid-button:hover,.lab-primary:hover,.round-action:hover{background:#385744;color:#fff}
+.btn.btn-danger:hover{background:#f7ece8;color:#99433d}
+@media(max-width:650px){.home-hero p{max-width:190px}.hero-art{right:-2%;width:42%}.lab-grid{grid-template-columns:minmax(0,1fr)}.top-actions .btn{flex:0 1 auto}.top-actions .btn-primary{margin-left:auto}.top-actions .btn:nth-child(-n+2){display:inline-flex}.brand{min-width:0}}
