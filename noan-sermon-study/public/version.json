@@ -1,1 +1,5 @@
-{"version": "2.3.0-other-sermons", "published": "2026-12-05", "notes": "정기예배 원고와 기타 설교를 나누어 표시"}
+{
+  "version": "3.0.0-go-sermon-lab",
+  "published": "2026-12-15",
+  "notes": "고목사의 설교연구실 통합 작업 화면 및 역할별 요청문"
+}
