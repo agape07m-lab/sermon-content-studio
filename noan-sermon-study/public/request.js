@@ -10,10 +10,13 @@
  $('requestCopy').addEventListener('click',async()=>{const ok=await copy();$('requestStatus').textContent=ok?'요청문을 복사했습니다. ChatGPT에 붙여 넣고 전송하세요.':'요청문을 직접 복사해 주세요.';});
  $('requestOpen').addEventListener('click',()=>{const t=refresh();if(!t){$('requestStatus').textContent='설교 요청을 입력하거나 위의 예배 종류를 선택해 주세요.';$('requestText').focus();return;}
  // User explicitly chooses to send this text to ChatGPT. Avoid placing confidential information in the URL.
- const q=$('requestPrompt').value; if(!confirm('ChatGPT에서 설교 작성을 요청합니다. 개인정보나 민감한 상담 내용이 없는지 확인해 주세요.'))return;
- const link=document.createElement('a');link.href='https://chatgpt.com/?q='+encodeURIComponent(q);link.target='_blank';link.rel='noopener noreferrer';
+ const q=[BASE,'목회자 요청: '+t,'연구실: '+ROOT,'운영 헌장·예배별 작성 기준과 기존 원고를 실제 확인해 적용하고, 연구→집필→비평→수정→예배 자료까지 완성해 줘. 미확인 사항은 명시하고 완료본을 연구실에 비공개로 기록해 줘. 기존 자동화·외부 공개는 변경하지 마.'].join('\n\n');
+ const url='https://chatgpt.com/?q='+encodeURIComponent(q);
+ const preset=[...document.querySelectorAll('[data-sermon-request]')].some(b=>b.dataset.sermonRequest.trim()===t)&&!t.endsWith('말씀을 작성해줘.');
+ if(!preset&&!confirm('요청 내용이 ChatGPT로 전달되며 브라우저 방문 기록에 남을 수 있습니다. 민감한 정보가 없는지 확인해 주세요.'))return;
+ const link=document.createElement('a');link.href=url.length<=6500?url:'https://chatgpt.com/';link.target='_blank';link.rel='noopener noreferrer';
  // The ChatGPT interface controls actual sending. A navigation is not a submission receipt.
- $('requestStatus').textContent='ChatGPT에서 요청을 열었습니다. 입력창 확인 후 전송하세요. 자동 입력이 안 되면 아래에서 요청문을 복사하세요.';$('requestDetails').open=true;
+ $('requestStatus').textContent=url.length<=6500?'ChatGPT 요청 화면을 열었습니다. 입력창 확인 후 전송하세요. 자동 입력이 안 되면 아래에서 요청문을 복사하세요.':'긴 요청입니다. 아래 요청문을 복사하여 열린 ChatGPT에 붙여 넣고 전송하세요.';$('requestDetails').open=true;
  link.click();});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
