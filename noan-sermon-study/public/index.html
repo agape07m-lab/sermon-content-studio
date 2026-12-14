@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F7F7F2">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -59,21 +59,31 @@ button,input,textarea,select{font:inherit} button{cursor:pointer} button:disable
 <div id="homeSchedules" class="sched-grid"></div>
 <div class="block-title"><div><h3>이어서 작성하기</h3><p>현재 기기에 저장된 설교를 이어서 작성하세요.</p></div><button class="tiny" data-screen="archive">전체 보기 ›</button></div>
 <div id="homeRecent"></div>
-<p class="info-line">원고 읽기는 공개 원고 목록에서 가져오며 작성·수정한 설교는 이 기기에 저장됩니다. 중요한 자료는 전체 백업으로 보관하세요. 공개 전 완료 여부와 개인정보를 확인한 원고만 연결합니다.</p>
+<p class="info-line">예약 원고는 공개 목록에서 가져옵니다. 개인 설교는 이 기기에 저장되며 연구실의 기기 연결을 설정하면 다른 기기와 암호화 동기화할 수 있습니다. 중요한 자료는 전체 백업으로 보관하세요. 공개 전 완료 여부와 개인정보를 확인한 원고만 연결합니다.</p>
 </section>
 <section id="labDesk" class="lab-desk extra-page" hidden aria-labelledby="labHeading">
   <div class="lab-heading"><div><span class="lab-kicker">THIS WEEK · RESEARCH</span><h2 id="labHeading">이번 주 연구실</h2><p>말씀을 연구하고, 묵상하며, 설교를 준비합니다.</p></div><a class="lab-primary" href="https://chatgpt.com/space/page_6b2060da347c8191b7acb91c32d1de31" target="_blank" rel="noopener noreferrer">통합 연구실 열기 ↗</a></div>
   <div class="lab-grid"><article class="lab-card"><h3>주간 연구 진행표</h3><p class="lab-muted">한국시간 기준 · 목사님이 직접 확인한 상태만 표시</p><label for="labDate">주일 예배일</label><input type="date" id="labDate"><div class="lab-progress" role="progressbar" aria-label="직접 확인한 단계" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span id="labProgressBar"></span></div><p id="labProgressText" class="lab-muted" aria-live="polite"></p><div id="labStages"></div></article>
-  <article class="lab-card"><h3>나의 묵상 노트</h3><p class="lab-muted">이 기기에만 저장합니다. 실제 승인·선포는 직접 확인 후 표시해 주세요.</p><label for="labPassage">설교 본문</label><input id="labPassage" placeholder="예: 이사야 40:1–5"><label for="labDirection">설교 방향 및 제목</label><input id="labDirection" placeholder="연구 결과 중 선택한 방향"><label for="labNote">묵상 및 수정 지침</label><textarea id="labNote" rows="4" placeholder="다음 연구에 반영할 말씀과 목회적 고민 (개인정보 제외)"></textarea><p id="labSaveStatus" class="lab-muted" role="status">기기 저장</p><div class="lab-actions"><button id="labCopyWeek" type="button" class="lab-primary">주간 요청문 복사</button><a href="https://chatgpt.com/" class="lab-secondary" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a></div></article></div>
+  <article class="lab-card"><h3>나의 묵상 노트</h3><p class="lab-muted">기기에 저장하며 연결 시 다른 기기와 동기화합니다. 실제 승인·선포는 직접 확인 후 표시해 주세요.</p><label for="labPassage">설교 본문</label><input id="labPassage" placeholder="예: 이사야 40:1–5"><label for="labDirection">설교 방향 및 제목</label><input id="labDirection" placeholder="연구 결과 중 선택한 방향"><label for="labNote">묵상 및 수정 지침</label><textarea id="labNote" rows="4" placeholder="다음 연구에 반영할 말씀과 목회적 고민 (개인정보 제외)"></textarea><p id="labSaveStatus" class="lab-muted" role="status">기기 저장</p><div class="lab-actions"><button id="labCopyWeek" type="button" class="lab-primary">주간 요청문 복사</button><a href="https://chatgpt.com/" class="lab-secondary" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a></div></article></div>
   <article class="lab-card lab-wide"><h3>AI 연구진</h3><p class="lab-muted">전문 역할을 선택하고 요청문을 ChatGPT에 전달하세요.</p><div id="labRoles" class="lab-role-grid"></div><details class="lab-disclosure"><summary>업무 요청문 미리보기</summary><label for="labPrompt" class="sr-only">선택한 업무 요청문</label><textarea id="labPrompt" rows="7" readonly aria-label="선택한 역할의 요청문"></textarea></details><div class="lab-actions"><button id="labCopyRole" type="button" class="lab-primary">요청문 복사</button><a href="https://chatgpt.com/" class="lab-secondary" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a></div></article>
-  <details class="lab-card lab-wide lab-disclosure"><summary>연구 자료 및 백업 관리</summary><p class="lab-muted">아래의 ChatGPT 자료는 로그인 및 접근 권한이 필요합니다. 앱의 실제 원고 목록은 기존 공개 피드에서 가져옵니다.</p><div class="lab-links">
+  <details class="lab-card lab-wide lab-disclosure" id="syncPanel">
+  <summary>기기 연결 · 동기화</summary>
+  <p class="lab-muted">휴대폰, 아이패드, 컴퓨터에서 같은 설교와 묵상 노트를 사용하세요. 첫 기기에서 만든 연결 코드를 다른 기기에 입력하면 됩니다. 자료는 기기에서 암호화한 뒤 서버에 저장합니다.</p>
+  <div class="sync-state"><span class="sync-dot" aria-hidden="true"></span><span id="syncStatus" role="status" aria-live="polite">연결되지 않음 · 기기 저장 중</span></div>
+  <div class="lab-actions"><button class="lab-primary" type="button" id="syncCreate">연결 코드 만들기</button><button class="lab-secondary" type="button" id="syncNow">지금 동기화</button></div>
+  <label for="syncCode">나의 연결 코드</label><div class="sync-code-row"><input id="syncCode" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="다른 기기에서 만든 코드"><button class="lab-secondary" id="syncReveal" type="button">보기</button></div>
+  <div class="lab-actions"><button class="lab-primary" type="button" id="syncConnect">이 코드로 연결</button><button class="lab-secondary" type="button" id="syncCopy">코드 복사</button><button class="lab-secondary" type="button" id="syncDisconnect">이 기기 연결 해제</button></div>
+  <div id="syncConflict" class="sync-conflict" hidden><h4>서로 다른 자료가 있습니다</h4><p>기존 자료 보호를 위해 자동 덮어쓰기를 중단했습니다. 양쪽 백업을 먼저 보관하고 어느 쪽을 기준으로 할지 선택하세요.</p><div class="lab-actions"><button type="button" id="syncLocalBackup" class="lab-secondary">이 기기 백업</button><button type="button" id="syncCloudBackup" class="lab-secondary">서버 자료 백업</button><button type="button" id="syncUseLocal" class="lab-secondary">이 기기 기준</button><button type="button" id="syncUseCloud" class="lab-primary">서버 기준</button></div></div>
+  <p class="lab-muted">연결 코드는 자료의 암호를 푸는 열쇠입니다. 안전하게 보관하고 공유하지 마세요. 분실 시 서버 자료를 복구할 수 없습니다. 인터넷이 연결된 상태에서 앱을 열면 자동 확인합니다. ChatGPT 연구실의 내부 작업 상태는 이 기능으로 자동 연동되지 않습니다.</p>
+</details>
+<details class="lab-card lab-wide lab-disclosure"><summary>연구 자료 및 백업 관리</summary><p class="lab-muted">아래의 ChatGPT 자료는 로그인 및 접근 권한이 필요합니다. 앱의 실제 원고 목록은 기존 공개 피드에서 가져옵니다.</p><div class="lab-links">
   <a href="https://chatgpt.com/space/page_cf02d2cacc18819189b60aec0f4930a7" target="_blank" rel="noopener noreferrer">운영 헌장 · 직원 업무 지침 ↗</a>
   <a href="https://chatgpt.com/space/page_ff968a4c5ebc8191a94500b1b6ec6c95" target="_blank" rel="noopener noreferrer">주일 오전 연구·집필실 ↗</a>
   <a href="https://chatgpt.com/space/page_e949a59eed4481918a9f4e2e212a5d1e" target="_blank" rel="noopener noreferrer">수요 · 새벽 · 성경개관 ↗</a>
   <a href="https://chatgpt.com/space/page_8b15d8c0cac0819186f928487298c083" target="_blank" rel="noopener noreferrer">설교 이력 · 연구자료 색인 ↗</a>
   <a href="https://chatgpt.com/space/page_23ee034ac73c81918e0bf2fe1bd9214a" target="_blank" rel="noopener noreferrer">앱 연동 · 자동화 ↗</a>
   <a href="https://chatgpt.com/space/page_097641426ce88191a1527b283584c7fe" target="_blank" rel="noopener noreferrer">기존 자료 이관 검증 ↗</a></div>
-  <div class="lab-actions"><button id="labExport" class="lab-secondary" type="button">연구 진행표 백업 ↓</button><button id="labImport" class="lab-secondary" type="button">진행표 가져오기 ↑</button><input id="labImportFile" type="file" accept=".json,application/json" hidden></div><p class="lab-muted">설교 카드 백업과 주간 연구 진행표 백업은 별도로 보관됩니다. 기기 간 자동 동기화는 지원하지 않습니다.</p></details>
+  <div class="lab-actions"><button id="labExport" class="lab-secondary" type="button">연구 진행표 백업 ↓</button><button id="labImport" class="lab-secondary" type="button">진행표 가져오기 ↑</button><input id="labImportFile" type="file" accept=".json,application/json" hidden></div><p class="lab-muted">설교 카드 백업과 주간 연구 진행표 백업은 별도로 보관됩니다. 기기 연결 설정 시 동기화됩니다.</p></details>
 </section>
 <section id="pageInbox" class="extra-page" aria-label="예약 원고함" hidden>
 <div class="page-heading"><small>SERMON LIBRARY</small><h2>예약 원고함</h2><p>연결된 설교 원고를 앱 안에서 바로 읽고, 내 설교에 보관할 수 있습니다.</p><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span id="feedStatus" class="feed-status" role="status">최신 원고 확인 중…</span><button id="feedRefresh" type="button" class="btn btn-small">원고 목록 새로 확인</button></div></div>
@@ -85,7 +95,7 @@ button,input,textarea,select{font:inherit} button{cursor:pointer} button:disable
     <div class="side-head"><strong>설교 기록</strong><span id="totalCount" class="count">0편</span></div>
     <input class="search" id="searchProjects" placeholder="제목·본문·시리즈 검색" aria-label="설교 기록 검색">
     <div id="itemList" class="item-list"></div>
-    <div class="sidebar-bottom"><p><b>개인용 로컬 작업실</b></p><p>작성 내용은 이 브라우저에 보관됩니다. 다른 기기와 자동 동기화되지 않습니다.</p><p>상담·심방 대상의 실명이나 건강·가정 정보는 기록하지 마세요.</p><button class="btn btn-small" id="btnHelp" type="button">사용 안내</button></div>
+    <div class="sidebar-bottom"><p><b>개인용 로컬 작업실</b></p><p>작성 내용은 이 브라우저에 보관됩니다. 연구실에서 기기 연결을 설정하면 다른 기기와 동기화할 수 있습니다.</p><p>상담·심방 대상의 실명이나 건강·가정 정보는 기록하지 마세요.</p><button class="btn btn-small" id="btnHelp" type="button">사용 안내</button></div>
   </aside>
   <main class="content">
     <div id="emptyState" class="empty"><div class="empty-icon">✧</div><div class="eyebrow">YOUR SERMON WORKSPACE</div><h2>말씀의 길을 함께 설계합니다</h2><p>주일·새벽·수요·성경개관·심방 자료를 한곳에서 연구하고, 설교 설계 카드를 쌓아 보세요. 작성 자료는 직접 복사하고 붙여 넣어 정리할 수 있습니다.</p><button class="btn btn-primary" id="emptyNew" type="button">첫 설교 카드 만들기</button></div>
@@ -151,7 +161,7 @@ button,input,textarea,select{font:inherit} button{cursor:pointer} button:disable
         <div class="panel"><h3>원고·설계 기록</h3><div class="fields"><div class="field full"><label for="reviewNotes">검토 메모 / 이후 회차에 남길 기록</label><textarea id="reviewNotes" data-field="reviewNotes" placeholder="수정 후에도 확인할 사항, 시리즈의 다음 회차와 구분할 요소"></textarea></div></div></div>
       </section>
       <div class="panel" style="margin-top:22px"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h3 style="margin:0">설교 준비 도구</h3><p class="help" style="margin:0">현재 카드 내용을 바탕으로 연구·설계·집필·검토 요청문을 생성합니다. 전송은 직접 하셔야 합니다.</p></div><button class="btn btn-primary" id="btnPrompt" type="button">작업 요청문 만들기</button></div></div>
-      <p class="footer-note">NOAN SERMON STUDIO v1.0 · 브라우저 저장 / 무서버 / 무API · 사용자 본문과 설교 판단 우선 · 외부 서비스로 자동 전송하지 않습니다.</p>
+      <p class="footer-note">NOAN SERMON STUDIO v1.0 · 기기 저장 / 선택형 암호화 동기화 / 무AI API · 사용자 본문과 설교 판단 우선 · 기기 연결을 설정한 경우에만 암호화 자료를 전송합니다.</p>
     </div>
   </main>
 </div>
@@ -226,6 +236,7 @@ attach();init();
 <script src="/feed.js" defer></script>
 <script src="/app.js" defer></script>
 <script src="/lab.js" defer></script>
+<script src="/sync.js" defer></script>
 </body>
 </html>
 
