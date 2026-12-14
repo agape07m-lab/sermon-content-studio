@@ -6,12 +6,13 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#795B46">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="설교연구실">
+<meta name="apple-mobile-web-app-title" content="고목사의 설교연구실">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png" sizes="192x192">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="stylesheet" href="/app.css">
-<title>노안 설교연구실 · 노안중앙교회</title>
+<link rel="stylesheet" href="/lab.css">
+<title>고목사의 설교연구실</title>
 <style>
 :root { --bg:#f5f0e8; --panel:#fffdfa; --ink:#33312f; --muted:#786f67; --brown:#795b46; --gold:#b69a71; --line:#e6ddd2; --soft:#ede5d9; --dark:#3b3029; --good:#276b51; --warn:#99652c; --bad:#a7473b; --shadow:0 10px 28px rgba(75,54,37,.06); }
 *{box-sizing:border-box} html{font-size:15px} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.65}
@@ -45,7 +46,7 @@ button,input,textarea,select{font:inherit} button{cursor:pointer} button:disable
 </head>
 <body>
 <header class="app-header">
-  <div class="brand"><img class="brand-logo" src="/icon-192.png" alt=""/><div><div class="eyebrow">NOAN CENTRAL CHURCH</div><h1>설교연구실</h1><p>본문에서 복음으로, 연구에서 강단으로</p></div></div>
+  <div class="brand"><img class="brand-logo" src="/icon-192.png" alt=""/><div><div class="eyebrow">NOAN CENTRAL CHURCH</div><h1>고목사의 설교연구실</h1><p>본문에서 복음으로, 연구에서 강단으로</p></div></div>
   <div class="top-actions"><button class="btn btn-small" id="btnBackup" type="button">전체 백업 ↓</button><button class="btn btn-small" id="btnImport" type="button">백업 가져오기 ↑</button><button class="btn btn-small" id="refreshBtn" type="button" title="화면 새로고침">↻ 새로고침</button><button class="btn btn-primary btn-small" id="btnNew" type="button">＋ 새 설교</button><input type="file" id="importInput" accept="application/json,.json" class="hidden" aria-label="백업 JSON 파일 선택"></div>
 </header>
 <div id="updateStrip" class="update-strip" role="status"><span id="updateMessage">새 버전이 준비되었습니다.</span><button id="reloadApp" type="button">업데이트</button></div>
@@ -53,7 +54,21 @@ button,input,textarea,select{font:inherit} button{cursor:pointer} button:disable
 <button data-screen="home" aria-current="page">홈</button><button data-screen="inbox">예약 원고함</button><button data-screen="editor">설교 작성</button><button data-screen="archive">설교 기록</button>
 </nav>
 <section id="pageHome" class="extra-page" aria-label="홈">
-<div class="home-hero"><div><div class="eyebrow">NOAN SERMON STUDIO</div><h2>말씀을 연구하고,<br>목회를 기록합니다.</h2><p>설교 일정부터 원고 보관까지, 한곳에서 준비하세요.</p></div><button class="round-action" id="createHome" type="button">＋ 새 설교 시작</button></div>
+<div class="home-hero"><div><div class="eyebrow">GO PASTOR · SERMON LAB</div><h2>말씀을 연구하고,<br>목회를 기록합니다.</h2><p>AI 연구진과 함께 본문 연구부터 강단 원고까지 준비하세요.</p></div><button class="round-action" id="createHome" type="button">＋ 새 설교 시작</button></div>
+<section id="labDesk" class="lab-desk" aria-labelledby="labHeading">
+  <div class="lab-heading"><div><span class="lab-kicker">NOAN SERMON LAB · PERSONAL WORKSPACE</span><h2 id="labHeading">이번 주 설교연구실</h2><p>복음에는 깊게, 삶에는 가깝게.</p></div><a class="lab-primary" href="https://chatgpt.com/space/page_6b2060da347c8191b7acb91c32d1de31" target="_blank" rel="noopener noreferrer">통합 연구실 열기 ↗</a></div>
+  <div class="lab-grid"><article class="lab-card"><h3>주간 연구 진행표</h3><p class="lab-muted">한국시간 기준 · 목사님이 직접 확인한 상태만 표시</p><label for="labDate">주일 예배일</label><input type="date" id="labDate"><div class="lab-progress" role="progressbar" aria-label="직접 확인한 단계" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span id="labProgressBar"></span></div><p id="labProgressText" class="lab-muted" aria-live="polite"></p><div id="labStages"></div></article>
+  <article class="lab-card"><h3>목회자 결정 사항</h3><p class="lab-muted">이 기기에만 저장합니다. 실제 승인·선포는 직접 확인 후 표시해 주세요.</p><label for="labPassage">설교 본문</label><input id="labPassage" placeholder="예: 이사야 40:1–5"><label for="labDirection">설교 방향 및 제목</label><input id="labDirection" placeholder="연구 결과 중 선택한 방향"><label for="labNote">묵상 및 수정 지침</label><textarea id="labNote" rows="4" placeholder="다음 연구에 반영할 말씀과 목회적 고민 (개인정보 제외)"></textarea><p id="labSaveStatus" class="lab-muted" role="status">기기 저장</p><div class="lab-actions"><button id="labCopyWeek" type="button" class="lab-primary">주간 요청문 복사</button><a href="https://chatgpt.com/" class="lab-secondary" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a></div></article></div>
+  <article class="lab-card lab-wide"><h3>AI 전문 직원에게 업무 요청</h3><p class="lab-muted">10개의 전문 역할별 요청문을 생성합니다. 복사하여 ChatGPT에서 실행합니다. 이 앱 자체는 AI를 호출하거나 자동 승인하지 않습니다.</p><div id="labRoles" class="lab-role-grid"></div><label for="labPrompt">선택한 업무 요청문</label><textarea id="labPrompt" rows="7" readonly aria-label="선택한 역할의 요청문"></textarea><div class="lab-actions"><button id="labCopyRole" type="button" class="lab-primary">요청문 복사</button><a href="https://chatgpt.com/" class="lab-secondary" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a></div></article>
+  <article class="lab-card lab-wide"><h3>연구실 자료와 업무 경로</h3><p class="lab-muted">아래의 ChatGPT 자료는 로그인 및 접근 권한이 필요합니다. 앱의 실제 원고 목록은 기존 공개 피드에서 가져옵니다.</p><div class="lab-links">
+  <a href="https://chatgpt.com/space/page_cf02d2cacc18819189b60aec0f4930a7" target="_blank" rel="noopener noreferrer">운영 헌장 · 직원 업무 지침 ↗</a>
+  <a href="https://chatgpt.com/space/page_ff968a4c5ebc8191a94500b1b6ec6c95" target="_blank" rel="noopener noreferrer">주일 오전 연구·집필실 ↗</a>
+  <a href="https://chatgpt.com/space/page_e949a59eed4481918a9f4e2e212a5d1e" target="_blank" rel="noopener noreferrer">수요 · 새벽 · 성경개관 ↗</a>
+  <a href="https://chatgpt.com/space/page_8b15d8c0cac0819186f928487298c083" target="_blank" rel="noopener noreferrer">설교 이력 · 연구자료 색인 ↗</a>
+  <a href="https://chatgpt.com/space/page_23ee034ac73c81918e0bf2fe1bd9214a" target="_blank" rel="noopener noreferrer">앱 연동 · 자동화 ↗</a>
+  <a href="https://chatgpt.com/space/page_097641426ce88191a1527b283584c7fe" target="_blank" rel="noopener noreferrer">기존 자료 이관 검증 ↗</a></div>
+  <div class="lab-actions"><button id="labExport" class="lab-secondary" type="button">연구 진행표 백업 ↓</button><button id="labImport" class="lab-secondary" type="button">진행표 가져오기 ↑</button><input id="labImportFile" type="file" accept=".json,application/json" hidden></div><p class="lab-muted">설교 카드 백업과 주간 연구 진행표 백업은 별도로 보관됩니다. 기기 간 자동 동기화는 지원하지 않습니다.</p></article>
+</section>
 <div class="block-title"><div><h3>최근 완료 원고</h3><p>정기예배의 최근 원고와 헌신예배·특별집회 등의 기타 설교를 읽을 수 있습니다.</p></div><button class="tiny" data-screen="inbox">원고함 보기 ›</button></div>
 <div id="homeSchedules" class="sched-grid"></div>
 <div class="block-title"><div><h3>이어서 작성하기</h3><p>현재 기기에 저장된 설교를 이어서 작성하세요.</p></div><button class="tiny" data-screen="archive">전체 보기 ›</button></div>
@@ -63,7 +78,7 @@ button,input,textarea,select{font:inherit} button{cursor:pointer} button:disable
 <section id="pageInbox" class="extra-page" aria-label="예약 원고함" hidden>
 <div class="page-heading"><small>SERMON LIBRARY</small><h2>예약 원고함</h2><p>연결된 설교 원고를 앱 안에서 바로 읽고, 내 설교에 보관할 수 있습니다.</p><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span id="feedStatus" class="feed-status" role="status">최신 원고 확인 중…</span><button id="feedRefresh" type="button" class="btn btn-small">원고 목록 새로 확인</button></div></div>
 <div id="inboxRows" class="inbox-rows"></div>
-<div class="note-card" style="display:block;margin-top:17px"><h4>원고 업데이트 안내</h4><p>분야별로 서로 다른 원고 두 편을 유지합니다. 같은 원고의 수정본은 해당 편만 갱신합니다. 앱을 열거나 다시 돌아오면 목록을 확인하며, 열어 둔 동안에는 5분마다 갱신합니다. 원고가 공개 목록에 반영되기까지는 동기화 점검 시간이 필요합니다. 기기에서 직접 수정한 원고는 개인 저장본으로 보관됩니다.</p></div>
+<div class="note-card" style="display:block;margin-top:17px"><h4>원고 업데이트 안내</h4><p>주일·수요·성경개관은 최근 두 편, 새벽은 최근 한 편을 표시합니다. 같은 원고의 수정본은 해당 편만 갱신합니다. 앱을 열거나 다시 돌아오면 목록을 확인하며, 열어 둔 동안에는 5분마다 갱신합니다. 원고가 공개 목록에 반영되기까지는 동기화 점검 시간이 필요합니다. 기기에서 직접 수정한 원고는 개인 저장본으로 보관됩니다.</p></div>
 </section>
 <div class="layout" id="appLayout" hidden>
   <aside class="sidebar" aria-label="설교 기록 목록">
@@ -212,6 +227,7 @@ attach();init();
 </div>
 <script src="/feed.js" defer></script>
 <script src="/app.js" defer></script>
+<script src="/lab.js" defer></script>
 </body>
 </html>
 
