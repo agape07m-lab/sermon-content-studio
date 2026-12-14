@@ -24,8 +24,8 @@
  function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  function backup(s){download({format:'noan-sermon-studio',version:3,projects:s.projects,inbox:s.inbox,weeks:s.weeks},'고목사_동기화_백업_'+new Date().toISOString().slice(0,10)+'.json');}
  function showConflict(local,remote,rev){conflict={local,remote,rev};$('syncPanel').open=true;$('syncConflict').hidden=false;status('두 기기의 변경사항이 다릅니다. 백업 후 유지할 자료를 선택하세요.');}
- async function apply(remote,c,rev,expected){if(stringify(snapshot())!==expected)return false;const old=localStorage.getItem(KEYS.projects),oldInbox=localStorage.getItem(KEYS.inbox),oldWeeks=localStorage.getItem(KEYS.weeks);
-   try{set(KEYS.projects,{projects:remote.projects,activeId:remote.projects[0]?.id||null});set(KEYS.inbox,remote.inbox);set(KEYS.weeks,remote.weeks);set(META,{codeHash:await auth(c),revision:rev,hash:await hash(stringify(remote))});location.reload();return true;}catch(e){for(const [k,v] of [[KEYS.projects,old],[KEYS.inbox,oldInbox],[KEYS.weeks,oldWeeks]]){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}throw e;}}
+ async function apply(remote,c,rev,expected){const meta={codeHash:await auth(c),revision:rev,hash:await hash(stringify(remote))};if(c!==code||stringify(snapshot())!==expected)return false;const old=localStorage.getItem(KEYS.projects),oldInbox=localStorage.getItem(KEYS.inbox),oldWeeks=localStorage.getItem(KEYS.weeks);
+   try{set(KEYS.projects,{projects:remote.projects,activeId:remote.projects[0]?.id||null});set(KEYS.inbox,remote.inbox);set(KEYS.weeks,remote.weeks);set(META,meta);location.reload();return true;}catch(e){for(const [k,v] of [[KEYS.projects,old],[KEYS.inbox,oldInbox],[KEYS.weeks,oldWeeks]]){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}throw e;}}
  async function sync(force=false){if(busy||conflict||!code||!navigator.onLine||(!force&&document.hidden))return;busy=true;const c=code;try{
    const local=snapshot(),raw=stringify(local),h=await hash(raw),ch=await auth(c),m=get(META,{});const same=m.codeHash===ch;
    const r=await request('GET',c);if(c!==code)return;
@@ -40,6 +40,7 @@
    const remote=await decrypt(r.ciphertext,c);const rh=await hash(stringify(remote));if(c!==code)return;
    if(rh===h){set(META,{codeHash:ch,revision:r.revision,hash:h});status('동기화 완료 · 최신 상태');return;}
    if((same&&h===m.hash)||(!same&&empty(local))){
+     if(!force&&document.activeElement?.matches('input,textarea,select')){status('다른 기기 변경 확인 · 편집이 끝나면 반영합니다.');return;}
      if(!await apply(remote,c,r.revision,raw))schedule();return;
    }
    // Never silently overwrite independently edited devices or a non-empty device joining for the first time.
