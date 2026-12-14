@@ -2,6 +2,27 @@
   "name": "black-feather-52eb",
   "compatibility_date": "2026-11-18",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "main": "src/worker.js",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SERMON_SYNC",
+        "class_name": "PrivateSermonSync"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1-private-sermon-sync",
+      "new_sqlite_classes": [
+        "PrivateSermonSync"
+      ]
+    }
+  ]
 }

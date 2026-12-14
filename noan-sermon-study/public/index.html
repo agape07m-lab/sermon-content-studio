@@ -2,16 +2,16 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#795B46">
+<meta name="theme-color" content="#F7F7F2">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="설교연구실">
+<meta name="apple-mobile-web-app-title" content="고목사의 설교연구실">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png" sizes="192x192">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="stylesheet" href="/app.css">
-<title>노안 설교연구실 · 노안중앙교회</title>
+<title>고목사의 설교연구실</title>
 <style>
 :root { --bg:#f5f0e8; --panel:#fffdfa; --ink:#33312f; --muted:#786f67; --brown:#795b46; --gold:#b69a71; --line:#e6ddd2; --soft:#ede5d9; --dark:#3b3029; --good:#276b51; --warn:#99652c; --bad:#a7473b; --shadow:0 10px 28px rgba(75,54,37,.06); }
 *{box-sizing:border-box} html{font-size:15px} body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.65}
@@ -42,35 +42,60 @@ button,input,textarea,select{font:inherit} button{cursor:pointer} button:disable
 @media(max-width:560px){.top-actions{gap:5px}.top-actions .btn{padding:7px 8px;font-size:11px}.mark{width:35px;height:35px;border-radius:10px}.brand{gap:7px}.brand h1{font-size:15px}.app-header{align-items:flex-start;flex-wrap:wrap}.fields,.check-grid{grid-template-columns:1fr}.panel{padding:17px}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-heading h2{font-size:22px}.tabs{gap:0}.tab{padding:10px 10px;font-size:12px}.dialog{padding:17px}}
 @media print{.sidebar,.top-actions,.tabs,.toolbar,.app-header,.btn,.modal-shade{display:none!important}.layout{display:block}.pane{display:block!important}.content{padding:10px}.panel{box-shadow:none;break-inside:avoid}body{background:white}}
 </style>
+<link rel="stylesheet" href="/lab.css">
 </head>
 <body>
 <header class="app-header">
-  <div class="brand"><img class="brand-logo" src="/icon-192.png" alt=""/><div><div class="eyebrow">NOAN CENTRAL CHURCH</div><h1>설교연구실</h1><p>본문에서 복음으로, 연구에서 강단으로</p></div></div>
+  <div class="brand"><span class="brand-emblem"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 14C18 10 11 10 5 12v23c7-2 13-1 19 3 6-4 12-5 19-3V12c-6-2-13-2-19 2Zm0 0v24M10 19c4-.5 7 .1 10 2m-10 4c4-.5 7 .1 10 2m8-6c3-2 6-2.5 10-2m-10 8c3-2 6-2.5 10-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="eyebrow">GO PASTOR · SERMON LAB</div><h1>고목사의 설교연구실</h1><p>말씀을 준비하는 시간</p></div></div>
   <div class="top-actions"><button class="btn btn-small" id="btnBackup" type="button">전체 백업 ↓</button><button class="btn btn-small" id="btnImport" type="button">백업 가져오기 ↑</button><button class="btn btn-small" id="refreshBtn" type="button" title="화면 새로고침">↻ 새로고침</button><button class="btn btn-primary btn-small" id="btnNew" type="button">＋ 새 설교</button><input type="file" id="importInput" accept="application/json,.json" class="hidden" aria-label="백업 JSON 파일 선택"></div>
 </header>
 <div id="updateStrip" class="update-strip" role="status"><span id="updateMessage">새 버전이 준비되었습니다.</span><button id="reloadApp" type="button">업데이트</button></div>
-<nav class="page-nav" aria-label="주요 메뉴" id="pageNav">
-<button data-screen="home" aria-current="page">홈</button><button data-screen="inbox">예약 원고함</button><button data-screen="editor">설교 작성</button><button data-screen="archive">설교 기록</button>
-</nav>
+<nav class="page-nav" aria-label="주요 메뉴" id="pageNav"><button type="button" data-screen="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>홈</span></button><button type="button" data-screen="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5 0 8 2 3-2 5-3 8-2v14c-3-1-5 0-8 2-3-2-5-3-8-2zM12 7v14"/></svg><span>연구실</span></button><button type="button" data-screen="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 14h5l1 3h4l1-3h5"/></svg><span>원고함</span></button><button type="button" data-screen="editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l4-1 12-12-4-4L4 15z"/></svg><span>작성</span></button><button type="button" data-screen="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v4H4zM6 9v11h12V9m-8 4h4"/></svg><span>기록</span></button></nav>
 <section id="pageHome" class="extra-page" aria-label="홈">
-<div class="home-hero"><div><div class="eyebrow">NOAN SERMON STUDIO</div><h2>말씀을 연구하고,<br>목회를 기록합니다.</h2><p>설교 일정부터 원고 보관까지, 한곳에서 준비하세요.</p></div><button class="round-action" id="createHome" type="button">＋ 새 설교 시작</button></div>
+<div class="home-hero"><div class="hero-copy"><div class="eyebrow">A QUIET PLACE FOR THE WORD</div><h2>말씀에 깊이,<br>삶에 가까이.</h2><p>말씀을 묵상하고, 강단을 준비하는 시간.</p><button class="round-action" id="createHome" type="button">새 설교 시작 <span aria-hidden="true">＋</span></button></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 340 240" fill="none"><path d="M85 181V101a85 85 0 0 1 170 0v80" stroke="#a4b1a2" stroke-width="1.3"/><path d="M105 176V103a65 65 0 0 1 130 0v73" stroke="#c0c9bc" stroke-width="1"/><circle cx="170" cy="88" r="28" fill="#e3d7b9"/><path d="M170 167c-33-20-71-22-113-11v47c43-10 81-7 113 13 32-20 70-23 113-13v-47c-42-11-80-9-113 11Z" fill="#faf8ef" stroke="#6f8473" stroke-width="1.6" stroke-linejoin="round"/><path d="M170 167v49M69 167c35-6 66-3 89 11m-89 2c35-6 66-3 89 11m-89 2c35-6 66-3 89 11m24-26c23-14 54-17 89-11m-89 24c23-14 54-17 89-11m-89 24c23-14 54-17 89-11" stroke="#a7ad9c" stroke-width="1.2" stroke-linecap="round"/><path d="M170 43v11m-43 4 8 8m78-8-8 8" stroke="#b2a07b" stroke-width="1.4" stroke-linecap="round"/></svg></div></div>
+<div class="home-quick"><button type="button" class="quick-card" data-screen="lab"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5 0 8 2 3-2 5-3 8-2v14c-3-1-5 0-8 2-3-2-5-3-8-2zM12 7v14"/></svg></span><span><strong>이번 주 연구실</strong><small id="homeLabStatus">주간 연구와 묵상 기록</small></span><span class="quick-arrow">›</span></button><button type="button" class="quick-card" data-screen="inbox"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 14h5l1 3h4l1-3h5"/></svg></span><span><strong>예약 원고함</strong><small>준비된 말씀을 읽어 보세요</small></span><span class="quick-arrow">›</span></button></div>
+
 <div class="block-title"><div><h3>최근 완료 원고</h3><p>정기예배의 최근 원고와 헌신예배·특별집회 등의 기타 설교를 읽을 수 있습니다.</p></div><button class="tiny" data-screen="inbox">원고함 보기 ›</button></div>
 <div id="homeSchedules" class="sched-grid"></div>
 <div class="block-title"><div><h3>이어서 작성하기</h3><p>현재 기기에 저장된 설교를 이어서 작성하세요.</p></div><button class="tiny" data-screen="archive">전체 보기 ›</button></div>
 <div id="homeRecent"></div>
-<p class="info-line">원고 읽기는 공개 원고 목록에서 가져오며 작성·수정한 설교는 이 기기에 저장됩니다. 중요한 자료는 전체 백업으로 보관하세요. 공개 전 완료 여부와 개인정보를 확인한 원고만 연결합니다.</p>
+<p class="info-line">예약 원고는 공개 목록에서 가져옵니다. 개인 설교는 이 기기에 저장되며 연구실의 기기 연결을 설정하면 다른 기기와 암호화 동기화할 수 있습니다. 중요한 자료는 전체 백업으로 보관하세요. 공개 전 완료 여부와 개인정보를 확인한 원고만 연결합니다.</p>
+</section>
+<section id="labDesk" class="lab-desk extra-page" hidden aria-labelledby="labHeading">
+  <div class="lab-heading"><div><span class="lab-kicker">THIS WEEK · RESEARCH</span><h2 id="labHeading">이번 주 연구실</h2><p>말씀을 연구하고, 묵상하며, 설교를 준비합니다.</p></div><a class="lab-primary" href="https://chatgpt.com/space/page_6b2060da347c8191b7acb91c32d1de31" target="_blank" rel="noopener noreferrer">통합 연구실 열기 ↗</a></div>
+  <div class="lab-grid"><article class="lab-card"><h3>주간 연구 진행표</h3><p class="lab-muted">한국시간 기준 · 목사님이 직접 확인한 상태만 표시</p><label for="labDate">주일 예배일</label><input type="date" id="labDate"><div class="lab-progress" role="progressbar" aria-label="직접 확인한 단계" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span id="labProgressBar"></span></div><p id="labProgressText" class="lab-muted" aria-live="polite"></p><div id="labStages"></div></article>
+  <article class="lab-card"><h3>나의 묵상 노트</h3><p class="lab-muted">기기에 저장하며 연결 시 다른 기기와 동기화합니다. 실제 승인·선포는 직접 확인 후 표시해 주세요.</p><label for="labPassage">설교 본문</label><input id="labPassage" placeholder="예: 이사야 40:1–5"><label for="labDirection">설교 방향 및 제목</label><input id="labDirection" placeholder="연구 결과 중 선택한 방향"><label for="labNote">묵상 및 수정 지침</label><textarea id="labNote" rows="4" placeholder="다음 연구에 반영할 말씀과 목회적 고민 (개인정보 제외)"></textarea><p id="labSaveStatus" class="lab-muted" role="status">기기 저장</p><div class="lab-actions"><button id="labCopyWeek" type="button" class="lab-primary">주간 요청문 복사</button><a href="https://chatgpt.com/" class="lab-secondary" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a></div></article></div>
+  <article class="lab-card lab-wide"><h3>AI 연구진</h3><p class="lab-muted">전문 역할을 선택하고 요청문을 ChatGPT에 전달하세요.</p><div id="labRoles" class="lab-role-grid"></div><details class="lab-disclosure"><summary>업무 요청문 미리보기</summary><label for="labPrompt" class="sr-only">선택한 업무 요청문</label><textarea id="labPrompt" rows="7" readonly aria-label="선택한 역할의 요청문"></textarea></details><div class="lab-actions"><button id="labCopyRole" type="button" class="lab-primary">요청문 복사</button><a href="https://chatgpt.com/" class="lab-secondary" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a></div></article>
+  <details class="lab-card lab-wide lab-disclosure" id="syncPanel">
+  <summary>기기 연결 · 동기화</summary>
+  <p class="lab-muted">휴대폰, 아이패드, 컴퓨터에서 같은 설교와 묵상 노트를 사용하세요. 첫 기기에서 만든 연결 코드를 다른 기기에 입력하면 됩니다. 자료는 기기에서 암호화한 뒤 서버에 저장합니다.</p>
+  <div class="sync-state"><span class="sync-dot" aria-hidden="true"></span><span id="syncStatus" role="status" aria-live="polite">연결되지 않음 · 기기 저장 중</span></div>
+  <div class="lab-actions"><button class="lab-primary" type="button" id="syncCreate">연결 코드 만들기</button><button class="lab-secondary" type="button" id="syncNow">지금 동기화</button></div>
+  <label for="syncCode">나의 연결 코드</label><div class="sync-code-row"><input id="syncCode" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="다른 기기에서 만든 코드"><button class="lab-secondary" id="syncReveal" type="button">보기</button></div>
+  <div class="lab-actions"><button class="lab-primary" type="button" id="syncConnect">이 코드로 연결</button><button class="lab-secondary" type="button" id="syncCopy">코드 복사</button><button class="lab-secondary" type="button" id="syncDisconnect">이 기기 연결 해제</button></div>
+  <div id="syncConflict" class="sync-conflict" hidden><h4>서로 다른 자료가 있습니다</h4><p>기존 자료 보호를 위해 자동 덮어쓰기를 중단했습니다. 양쪽 백업을 먼저 보관하고 어느 쪽을 기준으로 할지 선택하세요.</p><div class="lab-actions"><button type="button" id="syncLocalBackup" class="lab-secondary">이 기기 백업</button><button type="button" id="syncCloudBackup" class="lab-secondary">서버 자료 백업</button><button type="button" id="syncUseLocal" class="lab-secondary">이 기기 기준</button><button type="button" id="syncUseCloud" class="lab-primary">서버 기준</button></div></div>
+  <p class="lab-muted">연결 코드는 자료의 암호를 푸는 열쇠입니다. 안전하게 보관하고 공유하지 마세요. 분실 시 서버 자료를 복구할 수 없습니다. 인터넷이 연결된 상태에서 앱을 열면 자동 확인합니다. ChatGPT 연구실의 내부 작업 상태는 이 기능으로 자동 연동되지 않습니다.</p>
+</details>
+<details class="lab-card lab-wide lab-disclosure"><summary>연구 자료 및 백업 관리</summary><p class="lab-muted">아래의 ChatGPT 자료는 로그인 및 접근 권한이 필요합니다. 앱의 실제 원고 목록은 기존 공개 피드에서 가져옵니다.</p><div class="lab-links">
+  <a href="https://chatgpt.com/space/page_cf02d2cacc18819189b60aec0f4930a7" target="_blank" rel="noopener noreferrer">운영 헌장 · 직원 업무 지침 ↗</a>
+  <a href="https://chatgpt.com/space/page_ff968a4c5ebc8191a94500b1b6ec6c95" target="_blank" rel="noopener noreferrer">주일 오전 연구·집필실 ↗</a>
+  <a href="https://chatgpt.com/space/page_e949a59eed4481918a9f4e2e212a5d1e" target="_blank" rel="noopener noreferrer">수요 · 새벽 · 성경개관 ↗</a>
+  <a href="https://chatgpt.com/space/page_8b15d8c0cac0819186f928487298c083" target="_blank" rel="noopener noreferrer">설교 이력 · 연구자료 색인 ↗</a>
+  <a href="https://chatgpt.com/space/page_23ee034ac73c81918e0bf2fe1bd9214a" target="_blank" rel="noopener noreferrer">앱 연동 · 자동화 ↗</a>
+  <a href="https://chatgpt.com/space/page_097641426ce88191a1527b283584c7fe" target="_blank" rel="noopener noreferrer">기존 자료 이관 검증 ↗</a></div>
+  <div class="lab-actions"><button id="labExport" class="lab-secondary" type="button">연구 진행표 백업 ↓</button><button id="labImport" class="lab-secondary" type="button">진행표 가져오기 ↑</button><input id="labImportFile" type="file" accept=".json,application/json" hidden></div><p class="lab-muted">설교 카드 백업과 주간 연구 진행표 백업은 별도로 보관됩니다. 기기 연결 설정 시 동기화됩니다.</p></details>
 </section>
 <section id="pageInbox" class="extra-page" aria-label="예약 원고함" hidden>
 <div class="page-heading"><small>SERMON LIBRARY</small><h2>예약 원고함</h2><p>연결된 설교 원고를 앱 안에서 바로 읽고, 내 설교에 보관할 수 있습니다.</p><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span id="feedStatus" class="feed-status" role="status">최신 원고 확인 중…</span><button id="feedRefresh" type="button" class="btn btn-small">원고 목록 새로 확인</button></div></div>
 <div id="inboxRows" class="inbox-rows"></div>
-<div class="note-card" style="display:block;margin-top:17px"><h4>원고 업데이트 안내</h4><p>분야별로 서로 다른 원고 두 편을 유지합니다. 같은 원고의 수정본은 해당 편만 갱신합니다. 앱을 열거나 다시 돌아오면 목록을 확인하며, 열어 둔 동안에는 5분마다 갱신합니다. 원고가 공개 목록에 반영되기까지는 동기화 점검 시간이 필요합니다. 기기에서 직접 수정한 원고는 개인 저장본으로 보관됩니다.</p></div>
+<div class="note-card" style="display:block;margin-top:17px"><h4>원고 업데이트 안내</h4><p>주일·수요·성경개관은 최근 두 편, 새벽은 최근 한 편을 표시합니다. 같은 원고의 수정본은 해당 편만 갱신합니다. 앱을 열거나 다시 돌아오면 목록을 확인하며, 열어 둔 동안에는 5분마다 갱신합니다. 원고가 공개 목록에 반영되기까지는 동기화 점검 시간이 필요합니다. 기기에서 직접 수정한 원고는 개인 저장본으로 보관됩니다.</p></div>
 </section>
 <div class="layout" id="appLayout" hidden>
   <aside class="sidebar" aria-label="설교 기록 목록">
     <div class="side-head"><strong>설교 기록</strong><span id="totalCount" class="count">0편</span></div>
     <input class="search" id="searchProjects" placeholder="제목·본문·시리즈 검색" aria-label="설교 기록 검색">
     <div id="itemList" class="item-list"></div>
-    <div class="sidebar-bottom"><p><b>개인용 로컬 작업실</b></p><p>작성 내용은 이 브라우저에 보관됩니다. 다른 기기와 자동 동기화되지 않습니다.</p><p>상담·심방 대상의 실명이나 건강·가정 정보는 기록하지 마세요.</p><button class="btn btn-small" id="btnHelp" type="button">사용 안내</button></div>
+    <div class="sidebar-bottom"><p><b>개인용 로컬 작업실</b></p><p>작성 내용은 이 브라우저에 보관됩니다. 연구실에서 기기 연결을 설정하면 다른 기기와 동기화할 수 있습니다.</p><p>상담·심방 대상의 실명이나 건강·가정 정보는 기록하지 마세요.</p><button class="btn btn-small" id="btnHelp" type="button">사용 안내</button></div>
   </aside>
   <main class="content">
     <div id="emptyState" class="empty"><div class="empty-icon">✧</div><div class="eyebrow">YOUR SERMON WORKSPACE</div><h2>말씀의 길을 함께 설계합니다</h2><p>주일·새벽·수요·성경개관·심방 자료를 한곳에서 연구하고, 설교 설계 카드를 쌓아 보세요. 작성 자료는 직접 복사하고 붙여 넣어 정리할 수 있습니다.</p><button class="btn btn-primary" id="emptyNew" type="button">첫 설교 카드 만들기</button></div>
@@ -136,7 +161,7 @@ button,input,textarea,select{font:inherit} button{cursor:pointer} button:disable
         <div class="panel"><h3>원고·설계 기록</h3><div class="fields"><div class="field full"><label for="reviewNotes">검토 메모 / 이후 회차에 남길 기록</label><textarea id="reviewNotes" data-field="reviewNotes" placeholder="수정 후에도 확인할 사항, 시리즈의 다음 회차와 구분할 요소"></textarea></div></div></div>
       </section>
       <div class="panel" style="margin-top:22px"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h3 style="margin:0">설교 준비 도구</h3><p class="help" style="margin:0">현재 카드 내용을 바탕으로 연구·설계·집필·검토 요청문을 생성합니다. 전송은 직접 하셔야 합니다.</p></div><button class="btn btn-primary" id="btnPrompt" type="button">작업 요청문 만들기</button></div></div>
-      <p class="footer-note">NOAN SERMON STUDIO v1.0 · 브라우저 저장 / 무서버 / 무API · 사용자 본문과 설교 판단 우선 · 외부 서비스로 자동 전송하지 않습니다.</p>
+      <p class="footer-note">NOAN SERMON STUDIO v1.0 · 기기 저장 / 선택형 암호화 동기화 / 무AI API · 사용자 본문과 설교 판단 우선 · 기기 연결을 설정한 경우에만 암호화 자료를 전송합니다.</p>
     </div>
   </main>
 </div>
@@ -199,9 +224,7 @@ function help(){alert('사용 순서\n1. 새 설교 → 본문 준비 → 설교
 function attach(){document.addEventListener('input',eventField);document.addEventListener('change',eventField);$('#btnNew').addEventListener('click',()=>newProject());$('#emptyNew').addEventListener('click',()=>newProject());$('#btnBackup').addEventListener('click',doBackup);$('#btnImport').addEventListener('click',()=>$('#importInput').click());$('#importInput').addEventListener('change',e=>doImport(e.target.files[0]));$('#searchProjects').addEventListener('input',renderSidebar);$('#itemList').addEventListener('click',e=>{const btn=e.target.closest('[data-id]');if(btn){if(saveTimer){clearTimeout(saveTimer);persist();}state.activeId=btn.dataset.id;persist();render();}});$$('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));$('#btnDuplicate').addEventListener('click',()=>{const p=active();if(!p)return;const n=normalizeProject({...p,id:uuid(),title:(p.title||'제목 없는 설교')+' (복제)',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),checks:{}});n.date=localToday();state.projects.unshift(n);state.activeId=n.id;persist();render();toast('설교 카드를 복제했습니다.');});$('#btnDelete').addEventListener('click',()=>{const p=active();if(!p)return;if(!confirm(`“${p.title||'제목 없는 설교'}” 카드를 삭제하시겠습니까? 브라우저 저장 기록에서 지워지며 되돌릴 수 없습니다. 먼저 백업하세요.`))return;state.projects=state.projects.filter(x=>x.id!==p.id);state.activeId=state.projects[0]?.id||null;persist();render();toast('카드가 삭제되었습니다.');});$('#btnMD').addEventListener('click',doCard);$('#manualChecks').addEventListener('change',e=>{const id=e.target.dataset.check;if(!id)return;const p=active();if(!p)return;p.checks[id]=e.target.checked;p.updatedAt=new Date().toISOString();persist();});$('#btnPrompt').addEventListener('click',modalOpen);$('#btnCloseModal').addEventListener('click',modalClose);$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))modalClose();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').classList.contains('hidden'))modalClose();});$('#btnGeneratePrompt').addEventListener('click',()=>{$('#promptOutput').value=buildPrompt($('#promptType').value);toast('현재 카드 기준으로 요청문을 갱신했습니다.');});$('#promptType').addEventListener('change',()=>{$('#promptOutput').value=buildPrompt($('#promptType').value);});$('#btnCopyPrompt').addEventListener('click',()=>copyText($('#promptOutput').value));$('#btnHelp').addEventListener('click',help);window.addEventListener('beforeunload',()=>{if(saveTimer){clearTimeout(saveTimer);persist();}});}
 attach();init();
 </script>
-<nav class="mobile-nav" aria-label="휴대폰 메뉴" id="mobileNav">
-<button data-screen="home" aria-current="page"><span class="symbol">⌂</span>홈</button><button data-screen="inbox"><span class="symbol">▤</span>예약 원고</button><button data-screen="editor"><span class="symbol">✎</span>설교 작성</button><button data-screen="archive"><span class="symbol">▣</span>내 설교</button>
-</nav>
+<nav class="mobile-nav" aria-label="휴대폰 메뉴" id="mobileNav"><button type="button" data-screen="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span>홈</span></button><button type="button" data-screen="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5 0 8 2 3-2 5-3 8-2v14c-3-1-5 0-8 2-3-2-5-3-8-2zM12 7v14"/></svg><span>연구실</span></button><button type="button" data-screen="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 14h5l1 3h4l1-3h5"/></svg><span>원고함</span></button><button type="button" data-screen="editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l4-1 12-12-4-4L4 15z"/></svg><span>작성</span></button><button type="button" data-screen="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v4H4zM6 9v11h12V9m-8 4h4"/></svg><span>기록</span></button></nav>
 <div id="extraDialog" class="modal-shade" role="presentation" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="extraTitle"><div class="dialog-title"><h2 id="extraTitle">원고 가져오기</h2><button type="button" class="btn btn-small" id="extraClose" aria-label="닫기">✕</button></div><p id="extraHint">작성된 설교문 전체를 붙여 넣으세요.</p><div class="field"><label for="extraText">원고</label><textarea id="extraText" class="large" style="min-height:250px" placeholder="완성된 원고를 붙여 넣으세요."></textarea></div><div class="actions" style="margin-top:12px"><button class="solid-button" id="extraSave" type="button">내 설교에 저장</button><button class="soft-button" id="extraFileButton" type="button">.txt / .md 파일 선택</button><input id="extraFile" type="file" accept=".txt,.md,text/plain,text/markdown" hidden></div></div></div>
 <div id="readerDialog" class="modal-shade" role="presentation" hidden>
   <div class="dialog reader-dialog" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
@@ -212,6 +235,8 @@ attach();init();
 </div>
 <script src="/feed.js" defer></script>
 <script src="/app.js" defer></script>
+<script src="/lab.js" defer></script>
+<script src="/sync.js" defer></script>
 </body>
 </html>
 
