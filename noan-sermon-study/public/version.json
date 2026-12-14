@@ -1,5 +1,5 @@
 {
-  "version": "3.3.0-simple-request",
+  "version": "3.3.1-complete-request",
   "published": "2026-12-15",
-  "notes": "한 문장 설교 작성 요청 및 연구실 절차 연결"
+  "notes": "요청 미리보기와 실제 전송문 일치, 자료 미접근 시에도 완성 설교 작성"
 }
