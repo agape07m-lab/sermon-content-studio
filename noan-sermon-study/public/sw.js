@@ -1,4 +1,4 @@
-const CACHE = 'noan-sermon-v3.0-20261215';
+const CACHE = 'noan-sermon-v3.1-quiet-study-20261215';
 const CORE = ['/', '/index.html', '/app.js', '/lab.js', '/lab.css', '/feed.js', '/app.css', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));
