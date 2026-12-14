@@ -1,7 +1,7 @@
 'use strict';
 /** Additional offline-first PWA interface. The existing sermon schema and editors are preserved. */
 (() => {
-  const APP_VERSION = '3.3.1-complete-request';
+  const APP_VERSION = '3.4.0-research-sources';
   const INBOX_KEY = 'noan_sermon_private_inbox_v2';
   const REMOTE_CACHE_KEY = 'noan_sermon_remote_read_cache_v1';
   // This is a public read-only feed. Do not publish confidential pastoral notes here.
