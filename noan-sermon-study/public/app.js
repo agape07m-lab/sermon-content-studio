@@ -1,7 +1,7 @@
 'use strict';
 /** Additional offline-first PWA interface. The existing sermon schema and editors are preserved. */
 (() => {
-  const APP_VERSION = '2.3.0-other-sermons';
+  const APP_VERSION = '3.0.0-go-sermon-lab';
   const INBOX_KEY = 'noan_sermon_private_inbox_v2';
   const REMOTE_CACHE_KEY = 'noan_sermon_remote_read_cache_v1';
   // This is a public read-only feed. Do not publish confidential pastoral notes here.
@@ -14,7 +14,7 @@
   const tasks = [
     {id:'dawn', name:'새벽예배', label:'다음 새벽예배 설교', kind:'dawn', schedule:'월–토 오전 6:30', latest:'메마른 땅에서 하나님을 찾다', passage:'시편 63:1–11', original:'2026-11-19'},
     {id:'wednesday', name:'수요기도회', label:'다음 수요기도회 설교·예배 준비', kind:'wednesday', schedule:'토요일 오전 6:30', latest:'누군가의 믿음이 길이 될 때', passage:'마가복음 2:1–12', original:'2026-11-18'},
-    {id:'sunday', name:'주일예배', label:'주일예배 설교', kind:'sunday', schedule:'대화에서 완성한 원고', latest:'주일예배 설교', passage:'', original:''},
+    {id:'sunday', name:'주일예배', label:'주일예배 설교', kind:'sunday', schedule:'월–금 오전 8시 전후 · 주간 연구', latest:'주일예배 설교', passage:'', original:''},
     {id:'overview', name:'성경개관', label:'주일 오후예배 성경개관 준비', kind:'overview', schedule:'금요일 오전 8:00', latest:'19주차 마가복음', passage:'마가복음', original:'2026-11-15'},
     {id:'other',name:'기타 설교',kind:'other',localKind:'visitation',schedule:'헌신예배 · 특별집회 · 선교 등',latest:'기타 설교',passage:''}
   ];
