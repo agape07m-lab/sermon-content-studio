@@ -1,5 +1,5 @@
 {
-  "version": "3.2.0-connected-study",
+  "version": "3.3.0-simple-request",
   "published": "2026-12-15",
-  "notes": "암호화 기기 연결 및 동기화, PWA 설치 유지"
+  "notes": "한 문장 설교 작성 요청 및 연구실 절차 연결"
 }
